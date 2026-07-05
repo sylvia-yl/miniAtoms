@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Refined Dark 设计系统 —— 成熟 · 克制 · 科技感
+   参考 Linear / Vercel / Framer：深色为主、克制配色、
+   一个精致强调渐变、细腻排版、微光而非硬阴影。
+   ============================================================ */
+
+/* 原始色值（供 box-shadow / 渐变 / 边框直接 var() 引用） */
+:root {
+  --bg: #0b0d12; /* 深墨底，近黑带冷蓝调 */
+  --panel: #12141c; /* 面板 / 卡片 */
+  --panel-2: #171a24; /* 更高层浮层 */
+
+  --border: #22252f; /* 细边框 */
+  --border-strong: #2e3340; /* hover 边框 */
+
+  --fg: #e7e9ee; /* 主文字 */
+  --fg-muted: #9ba1af; /* 次文字 */
+  --fg-faint: #6b7280; /* 弱文字 / placeholder */
+
+  --accent-from: #6366f1; /* 强调渐变：靛蓝 */
+  --accent-to: #22d3ee; /* 强调渐变：青 */
+
+  --success: #34d399; /* 成功 / 完成 */
+  --lock: #f59e0b; /* 付费锁 */
+  --danger: #f87171; /* 错误 / 删除 */
+}
+
+/* 映射到 Tailwind v4 token（inline 让工具类输出 var() 引用，便于统一） */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
+
+  --color-success: var(--success);
+  --color-lock: var(--lock);
+  --color-danger: var(--danger);
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================================
+   背景氛围：极淡点阵 + 顶部克制 accent 辉光
+   固定在最底层，不抢内容
+   ============================================================ */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  /* 极淡点阵 */
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* 顶部一角的 accent 辉光（大半径、低透明度） */
+.app-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      900px 500px at 15% -10%,
+      rgba(99, 102, 241, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      760px 460px at 100% 0%,
+      rgba(34, 211, 238, 0.09),
+      transparent 55%
+    );
+}
+
+/* ============================================================
+   微光工具类（not 硬阴影）
+   ============================================================ */
+
+/* 卡片：细内高光 + 柔和外投影 */
+.glow-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 浮层 / 顶栏：更收敛的柔光 */
+.glow-soft {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 强调元素（主 CTA / 高光）：accent 柔光 */
+.glow-accent {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 6px 20px rgba(99, 102, 241, 0.28);
+}
+.glow-accent:hover:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 8px 26px rgba(99, 102, 241, 0.4);
+}
+
+/* 强调渐变底（主 CTA / 进度高光） */
+.accent-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--accent-from),
+    var(--accent-to)
+  );
+}
+
+/* 强调渐变文字（Hero 关键词点亮） */
+.accent-text {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent-from),
+    var(--accent-to)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   微动效：克制淡入 + 旋转 spinner
+   ============================================================ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.4s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   细节
+   ============================================================ */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: var(--fg);
+}
+
+/* 暗色滚动条（收敛） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

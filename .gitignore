@@ -1,0 +1,40 @@
+# --- secrets (硬约束：key 绝不进仓库) ---
+.env
+.env.local
+.env.*.local
+backend/.env
+web/.env.local
+*.key
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- app data (作品库数据不进仓库) ---
+backend/miniatoms.db
+
+# --- node / next ---
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-error.log*
+
+# --- misc ---
+.DS_Store
+Thumbs.db
+logs/
+workspace/
+*.log
+*.log.err
+*.out
+
+# --- runtime / temp artifacts (运行时产物、临时验证脚本，不进仓库) ---
+backend/.checkpoints/
+backend/_verify_e2e.cjs
+backend/_verify_out.html
+.vs/
